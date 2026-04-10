@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulación Interactiva</title>
+
+
+<link rel="icon" type="image/x-icon" href="assets/img/iconco.png" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<style>
+    :root {
+        --bg-dark: #0f172a;
+        --card-bg: #1e293b;
+        --accent-blue: #2563eb;
+    }
+
+    body {
+        background-color: var(--bg-dark);
+        color: white;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .main-title {
+        font-weight: 800;
+        letter-spacing: -1px;
+        background: linear-gradient(90deg, #60a5fa, #ffffff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .sim-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 1rem;
+        padding: 20px;
+    }
+
+    .canvas-wrapper {
+        background: #2563eb;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    canvas {
+        width: 100% !important;
+        height: 350px !important;
+        display: block;
+    }
+
+    .controls-container {
+        background: rgba(255,255,255,0.05);
+        padding: 15px;
+        border-radius: 15px;
+        border: 1px solid rgba(255,255,255,0.1);
+        max-width: 400px;
+        margin: 20px auto;
+    }
+</style>
+
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            🎯 Simulación Interactiva
+        </a>
+
+
+    <div class="ms-auto text-end text-white">
+        <div><strong>Pedro Said Otero</strong></div>
+        <small class="text-secondary">Desarrollador</small>
+    </div>
+</div>
+
+
+</nav>
+
+<!-- HEADER -->
+
+<header class="py-4 text-center">
+    <h1 class="main-title">Simulación Interactiva de Objetos</h1>
+    <p class="text-secondary">Interacción, niveles y animación dinámica</p>
+
+
+<div class="controls-container">
+    <label class="form-label fw-bold">
+        Cantidad de Objetos:
+        <span id="countDisplay" class="text-info">10</span>
+    </label>
+    <input type="range" class="form-range" id="circleCount" min="1" max="50" value="10">
+</div>
+
+
+</header>
+
+<!-- MAIN -->
+
+<main class="container">
+    <div class="sim-card shadow-lg">
+        <h4 class="mb-3">Canvas Principal</h4>
+        <div class="canvas-wrapper">
+            <canvas id="canvasMove"></canvas>
+        </div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+
+<footer class="mt-5 py-4 bg-dark text-center text-white border-top border-secondary">
+    <div class="container">
+        <div class="row">
+
+
+        <div class="col-md-4 text-md-start">
+            <strong>Proyecto:</strong><br>
+            Simulación de Objetos en Canvas
+        </div>
+
+        <div class="col-md-4">
+            <strong>Desarrollador:</strong><br>
+            Pedro Said Otero
+        </div>
+
+        <div class="col-md-4 text-md-end">
+            <strong>Tecnologías:</strong><br>
+            HTML5, CSS, JavaScript, Canvas, Bootstrap 5
+        </div>
+
+    </div>
+
+    <hr class="border-secondary">
+
+    <small class="text-secondary">
+        © 2026 - Todos los derechos reservados
+    </small>
+</div>
+
+
+</footer>
+
+<!-- SCRIPTS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="assets/js/main.js"></script>
+
+<script>
+    const slider = document.getElementById('circleCount');
+    const display = document.getElementById('countDisplay');
+
+    slider.addEventListener('input', (e) => {
+        const val = e.target.value;
+        display.innerText = val;
+
+        if (window.initFase1) window.initFase1(val);
+    });
+</script>
+
+</body>
+</html>
